@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forensic Profiling</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #e2e8f0;
+      line-height: 1.6;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    header p {
+      margin-top: 6px;
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    /* Glassmorphism card style */
+    .card {
+      background: rgba(30, 41, 59, 0.6); /* semi-transparent */
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+      color: #f8fafc;
+    }
+
+    .form-group { margin-bottom: 20px; }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      resize: vertical;
+      min-height: 100px;
+      background: rgba(15, 23, 42, 0.5);
+      color: #e2e8f0;
+      transition: border-color 0.2s, background 0.2s;
+      backdrop-filter: blur(6px);
+    }
+
+    textarea:focus {
+      border-color: #60a5fa;
+      background: rgba(15, 23, 42, 0.7);
+      outline: none;
+    }
+
+    button {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .results img {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+
+    .analysis {
+      margin-top: 20px;
+    }
+
+    .analysis-item {
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+    }
+
+    .analysis-item h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #f1f5f9;
+    }
+
+    .loading, .error {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(255,255,255,0.1);
+      border-top: 3px solid #60a5fa;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 768px) {
+      .main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i>Deep Learning-Driven Suspect Visualization</i></h1>
+      <p><i>Text-to-Image Generation with Mugshot Conditioning and Forensic Profiling</i></p>
+    </header>
+
+    <div class="main">
+      <!-- Input -->
+      <div class="card">
+        <h2>Suspect Description</h2>
+        <form id="forensicForm">
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" placeholder="Enter the description here......" required></textarea>
+          </div>
+          <button type="submit" id="generateBtn">Generate</button>
+        </form>
+      </div>
+
+      <!-- Results -->
+      <div class="card">
+        <h2>Results</h2>
+        <div id="results" class="results">
+          <p style="color:#cbd5e1;">Awaiting input. Submit a description to begin analysis.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('forensicForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const description = document.getElementById('description').value;
+      const generateBtn = document.getElementById('generateBtn');
+      const resultsDiv = document.getElementById('results');
+
+      generateBtn.disabled = true;
+      generateBtn.textContent = 'Processing...';
+      resultsDiv.innerHTML = `<div class="loading"><div class="spinner"></div>Generating face and analysis...</div>`;
+
+      try {
+        const response = await fetch('/api/forensic/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ description })
+        });
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Unknown error');
+
+        resultsDiv.innerHTML = `
+          <img src="data:image/png;base64,${data.image}" alt="Generated Face" />
+          <div class="analysis">
+            <div class="analysis-item">
+              <h4>Extracted Attributes</h4>
+              <p><b>Gender:</b> ${data.attributes.gender || 'N/A'}</p>
+              <p><b>Age Range:</b> ${data.attributes.age_range || 'N/A'}</p>
+              <p><b>Hair Color:</b> ${data.attributes.hair_color || 'N/A'}</p>
+              <p><b>Eye Color:</b> ${data.attributes.eye_color || 'N/A'}</p>
+            </div>
+            <div class="analysis-item">
+              <h4>Sentiment Analysis</h4>
+              <p><b>Label:</b> ${data.sentiment.label}</p>
+              <p><b>Confidence:</b> ${(data.sentiment.score * 100).toFixed(1)}%</p>
+            </div>
+            <div class="analysis-item">
+              <h4>Psychological Profile</h4>
+              <p><b>Traits:</b> ${data.psychological_profile.traits}</p>
+              <p><b>Confidence:</b> ${(data.psychological_profile.confidence * 100).toFixed(1)}%</p>
+            </div>
+            <div class="analysis-item">
+              <h4>Verification Score</h4>
+              <p><b>Consistency:</b> ${data.consistency_score.toFixed(4)}</p>
+            </div>
+            <div class="analysis-item">
+              <h4>Bias Detection</h4>
+              <p><b>Detected:</b> ${data.bias_report.bias_detected ? 'Yes' : 'No'}</p>
+              ${data.bias_report.details.length > 0 ? `<ul>${data.bias_report.details.map(d => `<li>${d}</li>`).join('')}</ul>` : `<p>No bias detected.</p>`}
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        resultsDiv.innerHTML = `<div class="error">Error: ${err.message}</div>`;
+      } finally {
+        generateBtn.disabled = false;
+        generateBtn.textContent = 'Generate';
+      }
+    });
+  </script>
+</body>
+</html>

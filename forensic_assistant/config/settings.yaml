@@ -1,0 +1,14 @@
+model_settings:
+  stable_diffusion_model: "runwayml/stable-diffusion-v1-5"
+  clip_model: "openai/clip-vit-base-patch32"
+  bert_model: "bert-base-uncased"
+
+data_paths:
+  mugshot_dataset_path: "data/mugshots/"
+  psychological_profile_data_path: "data/psychological_profiles/"
+
+output_settings:
+  generated_images_dir: "output/generated_images/"
+  reports_dir: "output/reports/"
+
+
